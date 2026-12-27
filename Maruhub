@@ -1,0 +1,21 @@
+--[[
+    Maru Hub | Blox Fruits PvP Mode
+    Edit: by phatledz
+    Dung: loadstring(game:HttpGet("<link raw file nay>"))()
+    hoac copy toan bo noi dung file nay dan vao executor.
+]]
+
+print("[Maru Hub] by phatledz | loading PvP Mode...")
+
+local ok, err = pcall(function()
+    local src = game:HttpGet("https://cdn.maruhub.online/s/pvpmode")
+    local fn, perr = loadstring(src)
+    if not fn then
+        error(perr or "loadstring failed")
+    end
+    fn()
+end)
+
+if not ok then
+    warn("[Maru Hub] load error: " .. tostring(err))
+end
